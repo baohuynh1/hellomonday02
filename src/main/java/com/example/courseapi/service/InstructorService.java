@@ -17,11 +17,23 @@ public class InstructorService {
         this.instructorRepository = instructorRepository;
     }
 
-    public List<Instructor> findAllInstructors() {
+    public List<Instructor> getAllInstructors() {
         return instructorRepository.findAll();
     }
 
-    public Instructor findInstructorById(Long id) {
+    public Instructor getInstructorById(Long id) {
         return instructorRepository.findById(id);
+    }
+
+    public Instructor createInstructor(Instructor instructor) {
+        return instructorRepository.create(instructor);
+    }
+
+    public Instructor updateInstructor(Long id, Instructor instructor) {
+        return instructorRepository.update(id, instructor);
+    }
+
+    public Instructor deleteInstructorById(Long id) {
+        return instructorRepository.deleteById(id);
     }
 }

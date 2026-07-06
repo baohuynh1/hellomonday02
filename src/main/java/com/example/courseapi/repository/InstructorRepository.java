@@ -10,6 +10,7 @@ import java.util.List;
 public class InstructorRepository {
 
     private final List<Instructor> instructors = new ArrayList<>();
+    private Long nextId = 3L; // vì đã hardcode sẵn id 1, 2
 
     public InstructorRepository() {
         instructors.add(new Instructor(1L, "Nguyen Van A", "a@example.com"));
@@ -27,5 +28,30 @@ public class InstructorRepository {
             }
         }
         return null;
+    }
+
+    public Instructor create(Instructor instructor) {
+        instructor.setId(nextId++);
+        instructors.add(instructor);
+        return instructor;
+    }
+
+    public Instructor update(Long id, Instructor updated) {
+        Instructor existing = findById(id);
+        if (existing == null) {
+            return null;
+        }
+        existing.setName(updated.getName());
+        existing.setEmail(updated.getEmail());
+        return existing;
+    }
+
+    public Instructor deleteById(Long id) {
+        Instructor existing = findById(id);
+        if (existing == null) {
+            return null;
+        }
+        instructors.remove(existing);
+        return existing;
     }
 }

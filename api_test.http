@@ -1,0 +1,23 @@
+### Tạo instructor mới -> 201
+POST http://127.0.0.1:8080/instructors
+Content-Type: application/json
+
+{ "name": "Hoang Van E", "email": "e@example.com" }
+
+### Lấy chi tiết instructor id=1 -> 200
+GET http://127.0.0.1:8080/instructors/1
+
+### Lấy chi tiết instructor id=999 -> 404
+GET http://127.0.0.1:8080/instructors/999
+
+### Cập nhật instructor id=1 -> 200
+PUT http://127.0.0.1:8080/instructors/1
+Content-Type: application/json
+
+{ "name": "Nguyen Van A Updated", "email": "a-updated@example.com" }
+
+### Xóa instructor id=2 -> 204
+DELETE http://127.0.0.1:8080/instructors/2
+
+### Xóa instructor id=999 (không tồn tại) -> 404
+DELETE http://127.0.0.1:8080/instructors/999

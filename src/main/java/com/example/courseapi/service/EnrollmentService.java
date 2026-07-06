@@ -17,7 +17,23 @@ public class EnrollmentService {
         this.enrollmentRepository = enrollmentRepository;
     }
 
-    public List<Enrollment> findAllEnrollments() {
+    public List<Enrollment> getAllEnrollments() {
         return enrollmentRepository.findAll();
+    }
+
+    public Enrollment getEnrollmentById(Long id) {
+        return enrollmentRepository.findById(id);
+    }
+
+    public Enrollment createEnrollment(Enrollment enrollment) {
+        return enrollmentRepository.create(enrollment);
+    }
+
+    public Enrollment updateEnrollment(Long id, Enrollment enrollment) {
+        return enrollmentRepository.update(id, enrollment);
+    }
+
+    public Enrollment deleteEnrollmentById(Long id) {
+        return enrollmentRepository.deleteById(id);
     }
 }
