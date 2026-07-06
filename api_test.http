@@ -21,3 +21,15 @@ DELETE http://127.0.0.1:8080/instructors/2
 
 ### Xóa instructor id=999 (không tồn tại) -> 404
 DELETE http://127.0.0.1:8080/instructors/999
+
+### 200 + success=true
+GET http://127.0.0.1:8080/instructors/1
+
+### 404 + success=false
+GET http://127.0.0.1:8080/instructors/999
+
+### 201 + success=true
+POST http://127.0.0.1:8080/instructors
+Content-Type: application/json
+
+{ "name": "Test User", "email": "test@example.com" }

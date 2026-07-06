@@ -1,5 +1,6 @@
 package com.example.courseapi.controller;
 
+import com.example.courseapi.dto.ApiResponse;
 import com.example.courseapi.model.Enrollment;
 import com.example.courseapi.service.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,41 +21,58 @@ public class EnrollmentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Enrollment>> getAllEnrollments() {
-        return ResponseEntity.ok(enrollmentService.getAllEnrollments());
+    public ResponseEntity<ApiResponse<List<Enrollment>>> getAllEnrollments() {
+        List<Enrollment> enrollments = enrollmentService.getAllEnrollments();
+        return ResponseEntity.ok(
+                ApiResponse.success("Lấy danh sách đăng ký học thành công", enrollments)
+        );
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Enrollment> getEnrollmentById(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Enrollment>> getEnrollmentById(@PathVariable Long id) {
         Enrollment enrollment = enrollmentService.getEnrollmentById(id);
         if (enrollment == null) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(404).body(
+                    ApiResponse.failure("Không tìm thấy đăng ký học với id = " + id)
+            );
         }
-        return ResponseEntity.ok(enrollment);
+        return ResponseEntity.ok(
+                ApiResponse.success("Lấy thông tin đăng ký học thành công", enrollment)
+        );
     }
 
     @PostMapping
-    public ResponseEntity<Enrollment> createEnrollment(@RequestBody Enrollment enrollment) {
+    public ResponseEntity<ApiResponse<Enrollment>> createEnrollment(@RequestBody Enrollment enrollment) {
         Enrollment created = enrollmentService.createEnrollment(enrollment);
-        return ResponseEntity.status(201).body(created);
+        return ResponseEntity.status(201).body(
+                ApiResponse.success("Tạo đăng ký học thành công", created)
+        );
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Enrollment> updateEnrollment(
+    public ResponseEntity<ApiResponse<Enrollment>> updateEnrollment(
             @PathVariable Long id, @RequestBody Enrollment enrollment) {
         Enrollment updated = enrollmentService.updateEnrollment(id, enrollment);
         if (updated == null) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(404).body(
+                    ApiResponse.failure("Không tìm thấy đăng ký học với id = " + id + " để cập nhật")
+            );
         }
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(
+                ApiResponse.success("Cập nhật đăng ký học thành công", updated)
+        );
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Enrollment> deleteEnrollment(@PathVariable Long id) {
+    public ResponseEntity<ApiResponse<Enrollment>> deleteEnrollment(@PathVariable Long id) {
         Enrollment deleted = enrollmentService.deleteEnrollmentById(id);
         if (deleted == null) {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(404).body(
+                    ApiResponse.failure("Không tìm thấy đăng ký học với id = " + id + " để xóa")
+            );
         }
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(
+                ApiResponse.success("Xóa đăng ký học thành công", deleted)
+        );
     }
 }
